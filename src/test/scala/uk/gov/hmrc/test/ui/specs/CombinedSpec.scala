@@ -18,8 +18,11 @@ package uk.gov.hmrc.test.ui.specs
 
 import org.scalatest.*
 import uk.gov.hmrc.test.ui.adt.AffinityGroup.Organisation
+import uk.gov.hmrc.test.ui.adt.CombinedJourneyTaskListSection.*
+import uk.gov.hmrc.test.ui.adt.PageSectionStatus.{CannotStartYet, Completed, NotStarted}
 import uk.gov.hmrc.test.ui.pages.submission.*
 import uk.gov.hmrc.test.ui.pages.submission.SubmissionFeatureTogglePage.{combinedJourneyCheckbox, setToggle}
+import uk.gov.hmrc.test.ui.pages.submission.combinedJourneySubmission.*
 import uk.gov.hmrc.test.ui.pages.{AccountHomePage, AuthorityWizardPage}
 import uk.gov.hmrc.test.ui.specs.tags.*
 import uk.gov.hmrc.test.ui.support.InternalAuthorisationSupport.setupInternalAuthorisation
@@ -39,17 +42,106 @@ class CombinedSpec extends BaseSpec {
     super.afterEach()
   }
 
-  Feature("Submit Combined Journey") {
+  Feature("Submit notification and certificate combined journey") {
 
     Scenario(
-      "Combined journey submission",
+      "A notification and certificate task list shows the correct initial state",
       SubmissionUITests,
       ZapTests
     ) {
       Given("an authenticated user lands on the combined journey start page at the start of a new submission")
       navigateToCombinedJourneyStartPage()
 
+      And("the provide sao details status is 'Not Started'")
+      CombinedTaskListPage.assertTaskListSectionStatus(ProvideSaoDetails, NotStarted)
+      And("the provide sao details status is highlighted blue")
+      CombinedTaskListPage.assertStatusHighlightedBlue(ProvideSaoDetails)
+      And("the provide sao details link is active")
+      CombinedTaskListPage.assertTaskListSectionNameIsHyperlink(ProvideSaoDetails)
+      And("the upload submission template status is 'Cannot Start Yet'")
+      CombinedTaskListPage.assertTaskListSectionStatus(UploadSubmissionTemplate, CannotStartYet)
+      And("the upload submission template status is not highlighted")
+      CombinedTaskListPage.assertStatusNotHighlighted(UploadSubmissionTemplate)
+      And("the upload submission template link is not active")
+      CombinedTaskListPage.assertTaskListSectionNameIsNotHyperlink(UploadSubmissionTemplate)
+      And("the submit notification status is 'Cannot Start Yet'")
+      CombinedTaskListPage.assertTaskListSectionStatus(SubmitNotification, CannotStartYet)
+      And("the submit notification status is not highlighted")
+      CombinedTaskListPage.assertStatusNotHighlighted(SubmitNotification)
+      And("the submit notification link is not active")
+      CombinedTaskListPage.assertTaskListSectionNameIsNotHyperlink(SubmitNotification)
+      And("the submit certificate status is 'Cannot Start Yet'")
+      CombinedTaskListPage.assertTaskListSectionStatus(SubmitCertificate, CannotStartYet)
+      And("the submit certificate status is not highlighted")
+      CombinedTaskListPage.assertStatusNotHighlighted(SubmitCertificate)
+      And("the submit certificate link is not active")
+      CombinedTaskListPage.assertTaskListSectionNameIsNotHyperlink(SubmitCertificate)
     }
+
+    Scenario(
+      "Complete a notification and certificate providing details for a single SAO in the financial year",
+      NotificationUITests,
+      SubmissionUITests,
+      ZapTests
+    ) {
+      Given("an authenticated user lands on the 'More than one SAO' page")
+      goToMoreThanOneSaoPageFromHomePage()
+      goToSingleSaoJourney()
+
+      When("the 'Continue' button is clicked after an SAO name is entered")
+      SingleSaoNamePage.addName("Jane Doe")
+      And("the user clicks the continue button")
+      SingleSaoNamePage.clickSubmissionButton()
+
+      Then("the user lands on the 'Submit a notification and certificate' start page")
+      assertOnPage(CombinedTaskListPage)
+
+      And("the 'Provide SAO Details' status is Completed")
+      CombinedTaskListPage.assertTaskListSectionStatus(ProvideSaoDetails, Completed)
+      And("the 'Provide SAO Details' status is not highlighted")
+      CombinedTaskListPage.assertStatusNotHighlighted(ProvideSaoDetails)
+      And("the 'Provide SAO Details' link is a hyperlink")
+      CombinedTaskListPage.assertTaskListSectionNameIsHyperlink(ProvideSaoDetails)
+      And("the 'Upload Submission Template' status is Not Started")
+      CombinedTaskListPage.assertTaskListSectionStatus(UploadSubmissionTemplate, NotStarted)
+      And("the 'Upload Submission Template' status is highlighted blue")
+      CombinedTaskListPage.assertStatusHighlightedBlue(UploadSubmissionTemplate)
+      And("the 'Upload Submission Template' link is a hyperlink")
+      CombinedTaskListPage.assertTaskListSectionNameIsHyperlink(UploadSubmissionTemplate)
+      And("the 'Submit Notification' status is Cannot Start Yet")
+      CombinedTaskListPage.assertTaskListSectionStatus(SubmitNotification, CannotStartYet)
+      And("the 'Submit Notification' status is not highlighted")
+      CombinedTaskListPage.assertStatusNotHighlighted(SubmitNotification)
+      And("the 'Submit Notification' section name is not a hyperlink")
+      CombinedTaskListPage.assertTaskListSectionNameIsNotHyperlink(SubmitNotification)
+      And("the submit certificate status is 'Cannot Start Yet'")
+      CombinedTaskListPage.assertTaskListSectionStatus(SubmitCertificate, CannotStartYet)
+      And("the submit certificate status is not highlighted")
+      CombinedTaskListPage.assertStatusNotHighlighted(SubmitCertificate)
+      And("the submit certificate link is not active")
+      CombinedTaskListPage.assertTaskListSectionNameIsNotHyperlink(SubmitCertificate)
+
+      When("the 'Upload the submission template' link is clicked")
+      CombinedTaskListPage.clickTaskListSectionLink(UploadSubmissionTemplate)
+
+//      ToDo List :
+//        Upload the submission template
+//        Submit the notification
+//        Submit the certificate
+    }
+  }
+
+  private def goToMoreThanOneSaoPageFromHomePage(): Unit = {
+    assertOnPage(AccountHomePage)
+    navigateToCombinedJourneyStartPage()
+    CombinedTaskListPage.clickTaskListSectionLink(ProvideSaoDetails)
+    assertOnPage(MoreThanOneSaoPage)
+  }
+
+  private def goToSingleSaoJourney(): Unit = {
+    MoreThanOneSaoPage.clickNoRadioButton()
+    MoreThanOneSaoPage.clickSubmissionButton()
+    assertOnPage(SingleSaoNamePage)
   }
 
   private def navigateToCombinedJourneyStartPage(): Unit = {
@@ -58,5 +150,6 @@ class CombinedSpec extends BaseSpec {
     assertOnPage(SubmissionTypePage)
     SubmissionTypePage.clickCombinedRadioButton()
     SubmissionTypePage.clickSubmissionButton()
+    assertOnPage(CombinedTaskListPage)
   }
 }

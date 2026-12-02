@@ -14,20 +14,24 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.test.ui.pages.submission.combinedSubmission
+package uk.gov.hmrc.test.ui.pages.submission.combinedJourneySubmission
 
-import org.openqa.selenium.By
 import uk.gov.hmrc.test.ui.conf.TestConfiguration
 import uk.gov.hmrc.test.ui.pages.CommonPage
-import uk.gov.hmrc.test.ui.support.SubmissionButtonSupport
+import uk.gov.hmrc.test.ui.support.*
 
-object SubmitCertificateStartPage extends CommonPage with SubmissionButtonSupport {
+object SingleSaoNamePage
+    extends CommonPage
+    with SubmissionButtonSupport
+    with ErrorMessageSupport
+    with NameInputSupport {
   override val pageUrl: String =
-    s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/certificate/start"
+    s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/notification-certificate/officer-name?mode=NormalMode"
 
-  override val pageTitle: String =
-    // TODO: Title will be changed once the page is developed
-    "certificateTaskList - Senior Accounting Officer notification and certificate - GOV.UK"
+  override val pageTitle: String = {
+    "What is the name of the SAO? - Submit a notification and certificate - Senior Accounting Officer notification and certificate - GOV.UK"
+  }
 
-  val uploadSubmissionTemplateLink: By = By.cssSelector("""[href="#"]""")
+  val changePageUrl: String =
+    s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/notification-certificate/officer-name?mode=CheckMode"
 }

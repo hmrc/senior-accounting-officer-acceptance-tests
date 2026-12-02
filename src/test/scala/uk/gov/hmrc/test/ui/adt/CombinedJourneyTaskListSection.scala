@@ -14,15 +14,8 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.test.ui.pages.submission.combinedSubmission
+package uk.gov.hmrc.test.ui.adt
 
-import uk.gov.hmrc.test.ui.conf.TestConfiguration
-import uk.gov.hmrc.test.ui.pages.CommonPage
-
-object QualifiedCompaniesPage extends CommonPage {
-  override val pageUrl: String =
-    s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/certificate/qualified-companies"
-
-  override val pageTitle: String =
-    "qualifiedCompanies - Senior Accounting Officer notification and certificate - GOV.UK"
+enum CombinedJourneyTaskListSection {
+  case ProvideSaoDetails, UploadSubmissionTemplate, SubmitNotification, SubmitCertificate
 }
