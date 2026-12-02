@@ -20,6 +20,7 @@ import org.scalatest.*
 import uk.gov.hmrc.test.ui.adt.AffinityGroup.Organisation
 import uk.gov.hmrc.test.ui.adt.CombinedJourneyTaskListSection.*
 import uk.gov.hmrc.test.ui.adt.PageSectionStatus.{CannotStartYet, Completed, NotStarted}
+import uk.gov.hmrc.test.ui.adt.UploadFile.FourCompaniesFile
 import uk.gov.hmrc.test.ui.pages.submission.*
 import uk.gov.hmrc.test.ui.pages.submission.SubmissionFeatureTogglePage.{combinedJourneyCheckbox, setToggle}
 import uk.gov.hmrc.test.ui.pages.submission.combinedJourneySubmission.*
@@ -82,7 +83,8 @@ class CombinedSpec extends BaseSpec {
       "Complete a notification and certificate providing details for a single SAO in the financial year",
       NotificationUITests,
       SubmissionUITests,
-      ZapTests
+      ZapTests,
+      SoloTests
     ) {
       Given("an authenticated user lands on the 'More than one SAO' page")
       goToMoreThanOneSaoPageFromHomePage()
@@ -124,11 +126,129 @@ class CombinedSpec extends BaseSpec {
       When("the 'Upload the submission template' link is clicked")
       CombinedTaskListPage.clickTaskListSectionLink(UploadSubmissionTemplate)
 
+      Then("the user lands on the 'Upload a submission template' page")
+      assertOnPage(UploadSubmissionTemplatePage)
+
+      When("the 'Continue' button is clicked after choosing a valid file for upload")
+      UploadSubmissionTemplatePage.upload(FourCompaniesFile)
+
+      Then("the user lands on the 'Review the companies in your notification' page")
+      assertOnPage(UploadTablePage)
+
+      When("the 'Continue' button is clicked")
+      UploadTablePage.clickSubmissionButton()
+
+      Then("the user lands on the 'Submit a notification' start page")
+      assertOnPage(CombinedTaskListPage)
+
+      And("the 'Provide SAO Details' status is Completed")
+      CombinedTaskListPage.assertTaskListSectionStatus(ProvideSaoDetails, Completed)
+      And("the 'Provide SAO Details' status is not highlighted")
+      CombinedTaskListPage.assertStatusNotHighlighted(ProvideSaoDetails)
+      And("the 'Provide SAO Details' link is a hyperlink")
+      CombinedTaskListPage.assertTaskListSectionNameIsHyperlink(ProvideSaoDetails)
+      And("the 'Upload Submission Template' status is Completed")
+      CombinedTaskListPage.assertTaskListSectionStatus(UploadSubmissionTemplate, Completed)
+      And("the 'Upload Submission Template' status is not highlighted")
+      CombinedTaskListPage.assertStatusNotHighlighted(UploadSubmissionTemplate)
+      And("the 'Upload Submission Template' link is a hyperlink")
+      CombinedTaskListPage.assertTaskListSectionNameIsHyperlink(UploadSubmissionTemplate)
+      And("the 'Submit Notification' status is Not Started")
+      CombinedTaskListPage.assertTaskListSectionStatus(SubmitNotification, NotStarted)
+      And("the 'Submit Notification' status is highlighted blue")
+      CombinedTaskListPage.assertStatusHighlightedBlue(SubmitNotification)
+      And("the 'Submit Notification' section name is a hyperlink")
+      CombinedTaskListPage.assertTaskListSectionNameIsHyperlink(SubmitNotification)
+      And("the submit certificate status is 'Cannot Start Yet'")
+      CombinedTaskListPage.assertTaskListSectionStatus(SubmitCertificate, CannotStartYet)
+      And("the submit certificate status is not highlighted")
+      CombinedTaskListPage.assertStatusNotHighlighted(SubmitCertificate)
+      And("the submit certificate link is not active")
+      CombinedTaskListPage.assertTaskListSectionNameIsNotHyperlink(SubmitCertificate)
+
+      When("the 'submit a notification' task is completed with default selections")
+      And("the user lands on the 'Submit a notification' complete page")
+      completeSubmitANotificationFromTaskListWithDefaultSelections()
+
+      Then("the user is on the loading spinner page")
+      NotificationSpinnerPage.assertOnPage()
+
+      And("the user lands on the 'Confirmation' page")
+      assertOnPage(NotificationConfirmationPage)
+
+      And("a unique reference number is displayed on screen")
+      NotificationConfirmationPage.assertReferenceNumberEquals(NotificationConfirmationPage.notificationReference)
+
+      And("the expected 'download a pdf' link is present")
+      NotificationConfirmationPage.assertLinkHasTextOnPage(
+        NotificationConfirmationPage.downloadPdfLink,
+        "download a PDF"
+      )
+
+      And("the expected 'print this page' link is present")
+      NotificationConfirmationPage.assertLinkHasTextOnPage(
+        NotificationConfirmationPage.printPageLink,
+        "print this page"
+      )
+
+      And("the 'download a pdf' link targets the notification pdf download route")
+      NotificationConfirmationPage.assertDownloadPdfLinkTargetsPdf()
+
+      When("the user clicks continue")
+      NotificationConfirmationPage.clickSubmissionButton()
+
+      Then("the user lands on Task list page")
+      assertOnPage(CombinedTaskListPage)
+
+      And("the 'Provide SAO Details' status is Completed")
+      CombinedTaskListPage.assertTaskListSectionStatus(ProvideSaoDetails, Completed)
+      And("the 'Provide SAO Details' status is not highlighted")
+      CombinedTaskListPage.assertStatusNotHighlighted(ProvideSaoDetails)
+      And("the 'Provide SAO Details' link is not a hyperlink")
+      CombinedTaskListPage.assertTaskListSectionNameIsHyperlink(ProvideSaoDetails)
+      And("the 'Upload Submission Template' status is Completed")
+      CombinedTaskListPage.assertTaskListSectionStatus(UploadSubmissionTemplate, Completed)
+      And("the 'Upload Submission Template' status is not highlighted")
+      CombinedTaskListPage.assertStatusNotHighlighted(UploadSubmissionTemplate)
+      And("the 'Upload Submission Template' link is not a hyperlink")
+      CombinedTaskListPage.assertTaskListSectionNameIsHyperlink(UploadSubmissionTemplate)
+      And("the 'Submit Notification' status is Completed")
+      CombinedTaskListPage.assertTaskListSectionStatus(SubmitNotification, Completed)
+      And("the 'Submit Notification' status is not highlighted")
+      CombinedTaskListPage.assertStatusNotHighlighted(SubmitNotification)
+      And("the 'Submit Notification' section name is not a hyperlink")
+      CombinedTaskListPage.assertTaskListSectionNameIsHyperlink(SubmitNotification)
+      And("the 'Submit certificate' status is Not Started")
+      CombinedTaskListPage.assertTaskListSectionStatus(SubmitCertificate, NotStarted)
+      And("the 'Submit certificate' status is highlighted blue")
+      CombinedTaskListPage.assertStatusHighlightedBlue(SubmitCertificate)
+      And("the 'Submit certificate' section name is a hyperlink")
+      CombinedTaskListPage.assertTaskListSectionNameIsHyperlink(SubmitCertificate)
+
 //      ToDo List :
-//        Upload the submission template
-//        Submit the notification
 //        Submit the certificate
     }
+  }
+
+  private def completeSubmitANotificationFromTaskListWithDefaultSelections(): Unit = {
+    When("the user clicks the 'Submit Notification' link")
+    CombinedTaskListPage.clickTaskListSectionLink(SubmitNotification)
+
+    Then("the user is on the 'Additional Information' page")
+    assertOnPage(AdditionalInformationPage)
+
+    When("the user clicks the skip button")
+    AdditionalInformationPage.clickSkipButton()
+
+    Then("the user is on the 'Confirm Notification' page")
+    assertOnPage(ConfirmNotificationPage)
+    When("the user clicks the continue button")
+    ConfirmNotificationPage.clickSubmissionButton()
+
+    Then("the user is on the 'Check Your Answers' page")
+    assertOnPage(CheckYourAnswersPage)
+    When("the user clicks the continue button")
+    CheckYourAnswersPage.clickSubmissionButton()
   }
 
   private def goToMoreThanOneSaoPageFromHomePage(): Unit = {
