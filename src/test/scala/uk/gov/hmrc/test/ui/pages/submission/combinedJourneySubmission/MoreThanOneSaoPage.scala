@@ -14,24 +14,22 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.test.ui.pages.submission.combinedSubmission
+package uk.gov.hmrc.test.ui.pages.submission.combinedJourneySubmission
 
 import uk.gov.hmrc.test.ui.conf.TestConfiguration
 import uk.gov.hmrc.test.ui.pages.CommonPage
-import uk.gov.hmrc.test.ui.support.{ErrorMessageSupport, SubmissionButtonSupport, YesNoRadioButtonSupport}
+import uk.gov.hmrc.test.ui.support.*
 
-object IsThisTheSaoPage
+object MoreThanOneSaoPage
     extends CommonPage
     with SubmissionButtonSupport
     with YesNoRadioButtonSupport
     with ErrorMessageSupport {
 
   override val pageUrl: String =
-    s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/certificate/is-this-the-sao"
+    s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/notification-certificate/confirm-multiple-officers?mode=NormalMode"
 
-  override val pageTitle: String =
-    "Submit a certificate - Senior Accounting Officer notification and certificate - GOV.UK"
-
-  val changePageUrl: String =
-    s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/certificate/change-is-this-the-sao"
+  override val pageTitle: String = {
+    "Did the SAO change during the financial year you are submitting for? - Submit a notification and certificate - Senior Accounting Officer notification and certificate - GOV.UK"
+  }
 }
