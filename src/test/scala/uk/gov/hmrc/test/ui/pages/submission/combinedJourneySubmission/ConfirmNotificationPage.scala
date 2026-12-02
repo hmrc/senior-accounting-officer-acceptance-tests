@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+<<<<<<<< HEAD:src/test/scala/uk/gov/hmrc/test/ui/pages/submission/combinedJourneySubmission/ConfirmNotificationPage.scala
 package uk.gov.hmrc.test.ui.pages.submission.combinedJourneySubmission
 
 import uk.gov.hmrc.test.ui.conf.TestConfiguration
@@ -25,4 +26,10 @@ object ConfirmNotificationPage extends CommonPage with SubmissionButtonSupport {
     s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/notification-certificate/confirm-notification"
   override val pageTitle: String =
     "Confirm your notification - Submit a notification and certificate - Senior Accounting Officer notification and certificate - GOV.UK"
+========
+package uk.gov.hmrc.test.ui.adt
+
+enum CombinedJourneyTaskListSection {
+  case ProvideSaoDetails, UploadSubmissionTemplate, SubmitNotification, SubmitCertificate
+>>>>>>>> main:src/test/scala/uk/gov/hmrc/test/ui/adt/CombinedJourneyTaskListSection.scala
 }
