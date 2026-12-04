@@ -19,23 +19,27 @@ package uk.gov.hmrc.test.ui.pages.submission.combinedJourneySubmission
 import org.openqa.selenium.By
 import uk.gov.hmrc.test.ui.conf.TestConfiguration
 import uk.gov.hmrc.test.ui.pages.CommonPage
+import uk.gov.hmrc.test.ui.pages.submission.notification.AdditionalInformationPage.skipButton
 import uk.gov.hmrc.test.ui.support.PageSupport.{clickElement, sendKeys}
 import uk.gov.hmrc.test.ui.support.{ErrorMessageSupport, SubmissionButtonSupport}
 
-object AdditionalInformationPage extends CommonPage with SubmissionButtonSupport with ErrorMessageSupport {
+object CertificateAdditionalInformationPage extends CommonPage with SubmissionButtonSupport with ErrorMessageSupport {
   override val pageUrl: String =
-    s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/notification-certificate/additional-information?mode=NormalMode"
+    s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/notification-certificate/additional-information-explanation?mode=NormalMode"
 
   override val pageTitle: String =
-    "Additional information about your notification - Submit a notification and certificate - Senior Accounting Officer notification and certificate - GOV.UK"
+    "Additional information about your certificate - Submit a certificate - Senior Accounting Officer notification and certificate - GOV.UK"
 
-  val changePageUrl: String =
-    s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/notification/additional-information?mode=CheckMode"
-  val additionalInformationTextBox: By = By.className("govuk-textarea")
-  val skipButton: By                   = By.id("skip")
+  val changeCertificateAdditionalInformationPageUrl: String =
+    s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/notification-certificate/additional-information?mode=CheckMode"
 
-  def clickSkipButton(): Unit            = clickElement(skipButton)
+  override protected def submissionButtonLocator: By = By.className("govuk-button")
+
+  val additionalInformationInput: By = By.id("value")
+
+  def clickSkipButton(): Unit = clickElement(skipButton)
+
   def addInformation(text: String): Unit = {
-    sendKeys(additionalInformationTextBox, text)
+    sendKeys(additionalInformationInput, text)
   }
 }
