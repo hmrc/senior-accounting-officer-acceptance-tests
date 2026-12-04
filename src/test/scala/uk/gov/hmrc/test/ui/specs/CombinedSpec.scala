@@ -83,8 +83,7 @@ class CombinedSpec extends BaseSpec {
       "Complete a notification and certificate providing details for a single SAO in the financial year",
       NotificationUITests,
       SubmissionUITests,
-      ZapTests,
-      SoloTests
+      ZapTests
     ) {
       Given("an authenticated user lands on the 'More than one SAO' page")
       goToMoreThanOneSaoPageFromHomePage()
