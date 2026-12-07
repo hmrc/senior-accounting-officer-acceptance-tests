@@ -352,7 +352,7 @@ class CombinedSpec extends BaseSpec {
     }
 
     Scenario(
-      "Complete a notification and certificate providing details for a multi SAO in the financial year",
+      "Complete multi-SAO notification and certification with authorised submitter details",
       NotificationUITests,
       SubmissionUITests,
       ZapTests
