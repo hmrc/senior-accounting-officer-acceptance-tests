@@ -45,7 +45,7 @@ object UploadReviewUnqualifiedPage extends CommonPage with SubmissionButtonSuppo
   }
 
   def assertFirstParagraphMatches(totalCompanyCount: Int): Unit = {
-    val expectedText = s"This list is from the certificate details in your submission template. " +
+    val expectedText = "This list is from the certificate details in your submission template. " +
       s"There were $totalCompanyCount companies the SAO was responsible for in a previous financial year."
 
     getParagraph(paragraphIndex = 0) mustBe expectedText
