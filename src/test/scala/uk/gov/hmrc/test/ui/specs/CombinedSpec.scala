@@ -91,10 +91,11 @@ class CombinedSpec extends BaseSpec {
 
       When("the 'Continue' button is clicked after an SAO name is entered")
       SingleSaoNamePage.addName("Jane Doe")
+
       And("the user clicks the continue button")
       SingleSaoNamePage.clickSubmissionButton()
 
-      Then("the user lands on the 'Submit a notification and certificate' start page")
+      Then("the user lands on the 'Submit a notification and certificate' task list page")
       assertOnPage(CombinedTaskListPage)
 
       And("the 'Provide SAO Details' status is Completed")
@@ -132,12 +133,12 @@ class CombinedSpec extends BaseSpec {
       UploadSubmissionTemplatePage.upload(FourCompaniesFile)
 
       Then("the user lands on the 'Review the companies in your notification' page")
-      assertOnPage(UploadTablePage)
+      assertOnPage(ReviewCompaniesPage)
 
-      When("the 'Continue' button is clicked")
-      UploadTablePage.clickSubmissionButton()
+      When("the user clicks the continue button")
+      ReviewCompaniesPage.clickSubmissionButton()
 
-      Then("the user lands on the 'Submit a notification' start page")
+      Then("the user lands on the 'Submit a notification and certificate' start page")
       assertOnPage(CombinedTaskListPage)
 
       And("the 'Provide SAO Details' status is Completed")
@@ -165,8 +166,7 @@ class CombinedSpec extends BaseSpec {
       And("the submit certificate link is not active")
       CombinedTaskListPage.assertTaskListSectionNameIsNotHyperlink(SubmitCertificate)
 
-      When("the 'submit a notification' task is completed with default selections")
-      And("the user lands on the 'Submit a notification' complete page")
+      When("the user completes the 'submit a notification' journey from the task list with default selections")
       completeSubmitANotificationFromTaskListWithDefaultSelections()
 
       Then("the user is on the loading spinner page")
@@ -193,10 +193,10 @@ class CombinedSpec extends BaseSpec {
       And("the 'download a pdf' link targets the notification pdf download route")
       NotificationConfirmationPage.assertDownloadPdfLinkTargetsPdf()
 
-      When("the user clicks continue")
+      When("the user clicks the continue button")
       NotificationConfirmationPage.clickSubmissionButton()
 
-      Then("the user lands on Task list page")
+      Then("the user lands on 'Submit a notification and certificate' list page")
       assertOnPage(CombinedTaskListPage)
 
       And("the 'Provide SAO Details' status is Completed")
@@ -224,8 +224,129 @@ class CombinedSpec extends BaseSpec {
       And("the 'Submit certificate' section name is a hyperlink")
       CombinedTaskListPage.assertTaskListSectionNameIsHyperlink(SubmitCertificate)
 
-//      ToDo List :
-//        Submit the certificate
+      When("the 'Submit the certificate' link is clicked")
+      CombinedTaskListPage.clickTaskListSectionLink(SubmitCertificate)
+
+      Then("the user lands on the 'What is the name of the SAO responsible for the certificate?' page")
+      assertOnPage(CertificateSaoFullNamePage)
+
+      When("the user clicks 'Continue' button after adding a valid SAO name")
+      CertificateSaoFullNamePage.addName(TestData.firstPersonName)
+      CertificateSaoFullNamePage.clickSubmissionButton()
+
+      Then("the user lands on the 'What is the email address for SAO name?' page")
+      assertOnPage(CertificateSaoEmailPage)
+
+      When("the user enters the SAO’s email")
+      CertificateSaoEmailPage.addEmail(TestData.firstPersonEmail)
+
+      And("the user clicks the continue button")
+      CertificateSaoEmailPage.clickSubmissionButton()
+
+      Then("the user lands on the 'Review the companies with a qualified certificate' page")
+      assertOnPage(UploadReviewQualifiedPage)
+
+      When("the user clicks the continue button")
+      UploadReviewQualifiedPage.clickSubmissionButton()
+
+      Then("the user lands on the 'Review the companies with an unqualified certificate' page")
+      assertOnPage(UploadReviewUnqualifiedPage)
+
+      When("the user clicks the continue button")
+      UploadReviewUnqualifiedPage.clickSubmissionButton()
+
+      Then("the user lands on the 'Additional information about your certificate' page")
+      assertOnPage(CertificateAdditionalInformationPage)
+
+      When("the user enters additional information")
+      CertificateAdditionalInformationPage.addInformation("additional information for this certificate")
+
+      And("the user clicks the continue button")
+      CertificateAdditionalInformationPage.clickSubmissionButton()
+
+      Then("the user lands on the 'Who is submitting' page")
+      assertOnPage(CertificateWhoIsSubmittingPage)
+
+      When("the user selects 'The SAO' radio option")
+      CertificateWhoIsSubmittingPage.clickSaoSubmitterRadioButton()
+
+      And("the user clicks the continue button")
+      CertificateWhoIsSubmittingPage.clickSubmissionButton()
+
+      Then("the user lands on the SAO’s 'Declaration' page")
+      assertOnPage(CertificateDeclarationSaoPage)
+
+      When("the user enters the responsible SAO full name")
+      CertificateDeclarationSaoPage.addSaoName(TestData.firstPersonName)
+
+      And("the user clicks the continue button")
+      CertificateDeclarationSaoPage.clickSubmissionButton()
+
+      Then("the user lands on the 'Check your answers' page")
+      assertOnPage(CertificateCheckYourAnswersPage)
+      assertTextOnPage(CertificateCheckYourAnswersPage.certificateSaoFullNameValue, TestData.firstPersonName)
+      assertTextOnPage(CertificateCheckYourAnswersPage.certificateSaoEmailValue, TestData.firstPersonEmail)
+      assertTextOnPage(CertificateCheckYourAnswersPage.certificateWhoIsSubmittingValue, "The SAO")
+      assertTextOnPage(CertificateCheckYourAnswersPage.certificateDeclarationSaoValue, TestData.firstPersonName)
+      assertTextOnPage(
+        CertificateCheckYourAnswersPage.certificateAdditionalInformationValue,
+        "additional information for this certificate"
+      )
+
+      When("the user clicks the continue button")
+      CertificateCheckYourAnswersPage.clickSubmissionButton()
+
+      Then("the user is on the loading spinner page")
+      CertificateSpinnerPage.assertOnPage()
+
+      And("the user is on the 'Certificate confirmation' page")
+      CertificateConfirmationPage.assertUrl()
+
+      And("the expected page title is displayed")
+      assertPageTitle(CertificateConfirmationPage.pageTitle)
+
+      And("the expected reference is displayed on the url")
+      CertificateConfirmationPage.assertReferenceNumberMatchesUrl()
+
+      And("the expected 'download a pdf' link is present")
+      CertificateConfirmationPage.assertLinkHasTextOnPage(CertificateConfirmationPage.downloadPdfLink, "download a PDF")
+
+      And("the expected 'print this page' link is present")
+      CertificateConfirmationPage.assertLinkHasTextOnPage(CertificateConfirmationPage.printPageLink, "print this page")
+
+      And("the 'download a pdf' link targets the certificate pdf download route")
+      CertificateConfirmationPage.assertDownloadPdfLinkTargetsPdf()
+
+      When("the user clicks the continue button")
+      CertificateConfirmationPage.clickSubmissionButton()
+
+      Then("the user lands on 'Submit a notification and certificate' list page")
+      assertUrl(CombinedTaskListPage.taskListCompletedPageUrl)
+
+      And("the 'Provide SAO Details' status is Completed")
+      CombinedTaskListPage.assertTaskListSectionStatus(ProvideSaoDetails, Completed)
+      And("the 'Provide SAO Details' status is not highlighted")
+      CombinedTaskListPage.assertStatusNotHighlighted(ProvideSaoDetails)
+      And("the 'Provide SAO Details' link is a hyperlink")
+      CombinedTaskListPage.assertTaskListSectionNameIsNotHyperlink(ProvideSaoDetails)
+      And("the 'Upload Submission Template' status is Completed")
+      CombinedTaskListPage.assertTaskListSectionStatus(UploadSubmissionTemplate, Completed)
+      And("the 'Upload Submission Template' status is not highlighted")
+      CombinedTaskListPage.assertStatusNotHighlighted(UploadSubmissionTemplate)
+      And("the 'Upload Submission Template' link is a hyperlink")
+      CombinedTaskListPage.assertTaskListSectionNameIsNotHyperlink(UploadSubmissionTemplate)
+      And("the 'Submit Notification' status is Not Started")
+      CombinedTaskListPage.assertTaskListSectionStatus(SubmitNotification, Completed)
+      And("the 'Submit Notification' status is highlighted blue")
+      CombinedTaskListPage.assertStatusNotHighlighted(SubmitNotification)
+      And("the 'Submit Notification' section name is a hyperlink")
+      CombinedTaskListPage.assertTaskListSectionNameIsNotHyperlink(SubmitNotification)
+      And("the submit certificate status is 'Cannot Start Yet'")
+      CombinedTaskListPage.assertTaskListSectionStatus(SubmitCertificate, Completed)
+      And("the submit certificate status is not highlighted")
+      CombinedTaskListPage.assertStatusNotHighlighted(SubmitCertificate)
+      And("the submit certificate link is not active")
+      CombinedTaskListPage.assertTaskListSectionNameIsNotHyperlink(SubmitCertificate)
     }
   }
 
@@ -234,10 +355,10 @@ class CombinedSpec extends BaseSpec {
     CombinedTaskListPage.clickTaskListSectionLink(SubmitNotification)
 
     Then("the user is on the 'Additional Information' page")
-    assertOnPage(AdditionalInformationPage)
+    assertOnPage(NotificationAdditionalInformationPage)
 
     When("the user clicks the skip button")
-    AdditionalInformationPage.clickSkipButton()
+    NotificationAdditionalInformationPage.clickSkipButton()
 
     Then("the user is on the 'Confirm Notification' page")
     assertOnPage(ConfirmNotificationPage)
@@ -245,14 +366,15 @@ class CombinedSpec extends BaseSpec {
     ConfirmNotificationPage.clickSubmissionButton()
 
     Then("the user is on the 'Check Your Answers' page")
-    assertOnPage(CheckYourAnswersPage)
+    assertOnPage(NotificationCheckYourAnswersPage)
     When("the user clicks the continue button")
-    CheckYourAnswersPage.clickSubmissionButton()
+    NotificationCheckYourAnswersPage.clickSubmissionButton()
   }
 
   private def goToMoreThanOneSaoPageFromHomePage(): Unit = {
     assertOnPage(AccountHomePage)
     navigateToCombinedJourneyStartPage()
+    assertOnPage(CombinedTaskListPage)
     CombinedTaskListPage.clickTaskListSectionLink(ProvideSaoDetails)
     assertOnPage(MoreThanOneSaoPage)
   }

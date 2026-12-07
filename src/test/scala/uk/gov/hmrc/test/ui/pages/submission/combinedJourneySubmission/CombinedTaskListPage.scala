@@ -41,6 +41,9 @@ object CombinedTaskListPage extends CommonPage with SubmissionButtonSupport {
   override val pageTitle: String =
     "Submit a notification and certificate - Senior Accounting Officer notification and certificate - GOV.UK"
 
+  val taskListCompletedPageUrl: String =
+    s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/notification-certificate/complete"
+
   private def statusLocator(id: String): By          = By.cssSelector(s"#$id-status")
   private def statusHighlightLocator(id: String): By = By.cssSelector(s"#$id-status .govuk-tag.govuk-tag--blue")
 
