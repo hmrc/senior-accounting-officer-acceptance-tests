@@ -27,7 +27,7 @@ object SubmissionTypePage extends CommonPage with SubmissionButtonSupport with E
     s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}"
 
   override val pageTitle: String =
-    "What would you like to submit? - Senior Accounting Officer notification and certificate - GOV.UK"
+    "What would you like to submit first? - Senior Accounting Officer notification and certificate - GOV.UK"
 
   val notification: By = By.cssSelector("""input[value="notification"]""")
   val certificate: By  = By.cssSelector("""input[value="certificate"]""")
