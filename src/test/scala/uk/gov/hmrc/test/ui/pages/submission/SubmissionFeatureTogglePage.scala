@@ -26,8 +26,7 @@ object SubmissionFeatureTogglePage extends CommonPage with SubmissionButtonSuppo
     s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/test-only/feature-toggle"
   override val pageTitle: String = ""
 
-  val combinedJourneyCheckbox: By                      = By.id("combined")
-  val faultToleranceEndpointAndSpinnerPageCheckbox: By = By.id("fault-tolerance")
+  val combinedJourneyCheckbox: By = By.id("combined")
 
   def setToggle(isEnabled: Boolean, id: By): Unit = {
     loadPage()
