@@ -20,7 +20,7 @@ import org.scalatest.*
 import uk.gov.hmrc.test.ui.adt.AffinityGroup.Organisation
 import uk.gov.hmrc.test.ui.adt.CombinedJourneyTaskListSection.*
 import uk.gov.hmrc.test.ui.adt.PageSectionStatus.{CannotStartYet, Completed, NotStarted}
-import uk.gov.hmrc.test.ui.adt.UploadFile.FourCompaniesFile
+import uk.gov.hmrc.test.ui.adt.UploadFile.ValidNotificationAndCertificateDataFile
 import uk.gov.hmrc.test.ui.pages.submission.*
 import uk.gov.hmrc.test.ui.pages.submission.SubmissionFeatureTogglePage.{combinedJourneyCheckbox, setToggle}
 import uk.gov.hmrc.test.ui.pages.submission.combinedJourneySubmission.*
@@ -132,7 +132,7 @@ class CombinedSpec extends BaseSpec {
       assertOnPage(UploadSubmissionTemplatePage)
 
       When("the 'Continue' button is clicked after choosing a valid file for upload")
-      UploadSubmissionTemplatePage.upload(FourCompaniesFile)
+      UploadSubmissionTemplatePage.upload(ValidNotificationAndCertificateDataFile)
 
       Then("the user lands on the 'Review the companies in your notification' page")
       assertOnPage(ReviewCompaniesPage)
@@ -420,7 +420,7 @@ class CombinedSpec extends BaseSpec {
       assertOnPage(UploadSubmissionTemplatePage)
 
       When("the 'Continue' button is clicked after choosing a valid file for upload")
-      UploadSubmissionTemplatePage.upload(FourCompaniesFile)
+      UploadSubmissionTemplatePage.upload(ValidNotificationAndCertificateDataFile)
 
       Then("the user lands on the 'Review the companies in your notification' page")
       assertOnPage(ReviewCompaniesPage)

@@ -17,15 +17,16 @@
 package uk.gov.hmrc.test.ui.adt
 
 enum UploadFile(val filename: String) {
-  case FourCompaniesFile        extends UploadFile("sao-template-4-companies.csv")
-  case InvalidQualificationFile extends UploadFile("sao-template-invalid-qualification.csv")
-  case InvalidTypeFile          extends UploadFile("invalid.REASON.csv")
-  case TooLargeDataFile         extends UploadFile("sao-template-more-than-10MB-data.csv")
-  case InfectedFile             extends UploadFile("infected.VIRUS_NAME.csv")
-  case UnknownErrorFile         extends UploadFile("unknown.REASON.csv")
-  case RejectedFile             extends UploadFile("reject.UnexpectedContent.csv")
-  case NoInformationFile        extends UploadFile("sao-template-no-data.csv")
-  case ZeroBytesFile            extends UploadFile("sao-template-zero-bytes.csv")
+  case QualifiedFourCompaniesFile   extends UploadFile("sao-template-qualified-4-companies.csv")
+  case UnqualifiedFourCompaniesFile extends UploadFile("sao-template-unqualified-4-companies.csv")
+  case InvalidQualificationFile     extends UploadFile("sao-template-invalid-qualification.csv")
+  case InvalidTypeFile              extends UploadFile("invalid.REASON.csv")
+  case TooLargeDataFile             extends UploadFile("sao-template-more-than-10MB-data.csv")
+  case InfectedFile                 extends UploadFile("infected.VIRUS_NAME.csv")
+  case UnknownErrorFile             extends UploadFile("unknown.REASON.csv")
+  case RejectedFile                 extends UploadFile("reject.UnexpectedContent.csv")
+  case NoInformationFile            extends UploadFile("sao-template-no-data.csv")
+  case ZeroBytesFile                extends UploadFile("sao-template-zero-bytes.csv")
   case NoNotificationDataWithCertificateDataFile
       extends UploadFile("sao-template-empty-notification-valid-cert-data.csv")
   case InvalidFormatFile           extends UploadFile("sao-template-invalid-heading-and-structure.csv")

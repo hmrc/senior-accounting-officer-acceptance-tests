@@ -71,6 +71,8 @@ object UploadSubmissionTemplatePage extends CommonPage with SubmissionButtonSupp
   }
 
   private def getExpectedLandingPageHeading(file: UploadFile): String = file match {
+    case UnqualifiedFourCompaniesFile                        => UploadReviewUnqualifiedPage.pageHeadingText
+    case QualifiedFourCompaniesFile                          => UploadReviewQualifiedPage.pageHeadingText
     case InvalidQualificationFile                            => UploadReviewQualifiedErrorPage.pageHeadingText
     case InvalidTypeFile                                     => pageHeadingText
     case TooLargeDataFile                                    => pageHeadingText
@@ -83,7 +85,7 @@ object UploadSubmissionTemplatePage extends CommonPage with SubmissionButtonSupp
     case InvalidFormatFile                                   => UploadTemplateErrorPage.pageHeadingText
     case InvalidNotificationDataFile                         => UploadTemplateErrorPage.pageHeadingText
     case ValidNotificationDataWithInvalidCertificateDataFile => UploadTemplateErrorPage.pageHeadingText
-    case ValidNotificationAndCertificateDataFile             => UploadTemplateErrorPage.pageHeadingText
+    case ValidNotificationAndCertificateDataFile             => UploadReviewQualifiedPage.pageHeadingText
     case _                                                   => UploadReviewQualifiedPage.pageHeadingText
   }
 

@@ -525,7 +525,7 @@ class NotificationSpec extends BaseSpec {
       assertOnPage(UploadSubmissionTemplatePage)
 
       When("the 'Continue' button is clicked after choosing a valid file for upload")
-      UploadSubmissionTemplatePage.upload(FourCompaniesFile)
+      UploadSubmissionTemplatePage.upload(ValidNotificationAndCertificateDataFile)
 
       Then("the user lands on the 'Review the companies in your notification' page")
       assertOnPage(UploadTablePage)
@@ -737,14 +737,14 @@ class NotificationSpec extends BaseSpec {
       Then("the user lands on the 'Upload a submission template' page")
       assertOnPage(UploadSubmissionTemplatePage)
 
-      When("the 'Continue' button is clicked after choosing a file with '4' companies in the upload file")
-      UploadSubmissionTemplatePage.upload(FourCompaniesFile)
+      When("the 'Continue' button is clicked after choosing a file with '2' companies in the upload file")
+      UploadSubmissionTemplatePage.upload(ValidNotificationAndCertificateDataFile)
       Then("the user lands on the 'Review the companies in your notification' page")
       assertOnPage(UploadTablePage)
-      And("The page displays the correct company count of '4' and 'Emi A Ward' as the responsible SAO")
-      UploadTablePage.assertCompanyCountAndSaoMatch(companyCount = 4, expectedSao = "Emi A Ward")
-      And("The table contains '4' rows of company details")
-      UploadTablePage.assertCompanyCountInTableEquals(4)
+      And("The page displays the correct company count of '2' and 'Emi A Ward' as the responsible SAO")
+      UploadTablePage.assertCompanyCountAndSaoMatch(companyCount = 2, expectedSao = "Emi A Ward")
+      And("The table contains '2' rows of company details")
+      UploadTablePage.assertCompanyCountInTableEquals(2)
 
       When("the 'Continue' button is clicked")
       ConfirmationPage.clickSubmissionButton()
@@ -1525,7 +1525,7 @@ class NotificationSpec extends BaseSpec {
     Then("the user is on the upload submission template page")
     assertOnPage(UploadSubmissionTemplatePage)
     When("the user uploads a valid file")
-    UploadSubmissionTemplatePage.upload(FourCompaniesFile)
+    UploadSubmissionTemplatePage.upload(ValidNotificationAndCertificateDataFile)
     Then("the user is on the upload table page")
     assertOnPage(UploadTablePage)
     When("the user clicks the continue button")
