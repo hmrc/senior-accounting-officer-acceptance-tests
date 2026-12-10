@@ -83,7 +83,7 @@ object UploadSubmissionTemplatePage extends CommonPage with SubmissionButtonSupp
     case NoNotificationDataWithCertificateDataFile           => UploadTemplateErrorPage.pageHeadingText
     case InvalidFormatFile                                   => UploadTemplateErrorPage.pageHeadingText
     case InvalidNotificationDataFile                         => UploadTemplateErrorPage.pageHeadingText
-    case ValidNotificationAndCertificateDataFile             => UploadTemplateErrorPage.pageHeadingText
+    case ValidNotificationAndCertificateDataFile             => ReviewCompaniesPage.pageHeadingText
     case ValidNotificationDataWithInvalidCertificateDataFile => ReviewCompaniesPage.pageHeadingText
     case _                                                   => ReviewCompaniesPage.pageHeadingText
   }

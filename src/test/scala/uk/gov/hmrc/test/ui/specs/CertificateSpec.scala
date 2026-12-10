@@ -120,7 +120,7 @@ class CertificateSpec extends BaseSpec {
       UploadSubmissionTemplatePage.assertTemplateGuidanceLinkFoundWithCorrectAttributes()
 
       When("the user uploads a valid submission template and selects 'Continue'")
-      UploadSubmissionTemplatePage.uploadAndSubmit(FourCompaniesFile)
+      UploadSubmissionTemplatePage.uploadAndSubmit(ValidNotificationAndCertificateDataFile)
 
       Then("the 'Review the companies with a qualified certificate' page is displayed")
       assertOnPage(UploadReviewQualifiedPage)
@@ -256,7 +256,7 @@ class CertificateSpec extends BaseSpec {
       assertOnPage(UploadSubmissionTemplatePage)
 
       When("the 'Continue' button is clicked after choosing a file for upload")
-      UploadSubmissionTemplatePage.uploadAndSubmit(FourCompaniesFile)
+      UploadSubmissionTemplatePage.uploadAndSubmit(ValidNotificationAndCertificateDataFile)
 
       Then("the user lands on the 'Review the companies with a qualified certificate' page")
       assertOnPage(UploadReviewQualifiedPage)
@@ -360,14 +360,8 @@ class CertificateSpec extends BaseSpec {
       Then("the 'Upload a submission template' page is displayed")
       assertOnPage(UploadSubmissionTemplatePage)
 
-      When("the user uploads a valid submission template and selects 'Continue'")
-      UploadSubmissionTemplatePage.uploadAndSubmit(FourCompaniesFile)
-
-      Then("the user lands on the 'Review the companies with a qualified certificate' page")
-      assertOnPage(UploadReviewQualifiedPage)
-
-      When("the 'Continue' button is clicked")
-      UploadReviewQualifiedPage.clickSubmissionButton()
+      When("the user uploads a unqualified file and selects 'Continue'")
+      UploadSubmissionTemplatePage.uploadAndSubmit(UnqualifiedFourCompaniesFile)
 
       Then("the user lands on the 'Review the companies with an unqualified certificate' page")
       assertOnPage(UploadReviewUnqualifiedPage)
@@ -385,14 +379,8 @@ class CertificateSpec extends BaseSpec {
       Then("the user is redirected back to the 'Upload a submission template' page")
       assertOnPage(UploadSubmissionTemplatePage)
 
-      When("the 'Continue' button is clicked having the original upload file still chosen")
-      UploadSubmissionTemplatePage.uploadAndSubmit(FourCompaniesFile)
-
-      Then("the user lands on the 'Review the companies with a qualified certificate' page")
-      assertOnPage(UploadReviewQualifiedPage)
-
-      When("the 'Continue' button is clicked")
-      UploadReviewQualifiedPage.clickSubmissionButton()
+      When("the 'Continue' button is clicked having the original unqualified file still chosen")
+      UploadSubmissionTemplatePage.uploadAndSubmit(UnqualifiedFourCompaniesFile)
 
       Then("the user lands on the 'Review the companies with an unqualified certificate' page")
       assertOnPage(UploadReviewUnqualifiedPage)
@@ -645,7 +633,7 @@ class CertificateSpec extends BaseSpec {
       assertOnPage(UploadSubmissionTemplatePage)
 
       When("a valid submission template is uploaded")
-      UploadSubmissionTemplatePage.uploadAndSubmit(FourCompaniesFile)
+      UploadSubmissionTemplatePage.uploadAndSubmit(ValidNotificationAndCertificateDataFile)
 
       Then("the user lands on the 'Review the companies with a qualified certificate' page")
       assertOnPage(UploadReviewQualifiedPage)
@@ -855,7 +843,7 @@ class CertificateSpec extends BaseSpec {
       assertOnPage(UploadSubmissionTemplatePage)
 
       When("a valid submission template is uploaded")
-      UploadSubmissionTemplatePage.uploadAndSubmit(FourCompaniesFile)
+      UploadSubmissionTemplatePage.uploadAndSubmit(QualifiedFourCompaniesFile)
 
       Then("the user lands on 'Review the companies with a qualified certificate' page")
       assertOnPage(UploadReviewQualifiedPage)
@@ -863,7 +851,7 @@ class CertificateSpec extends BaseSpec {
       And("the paragraph content shows the expected text including the dynamic values derived from the upload file")
       UploadReviewQualifiedPage.assertFirstParagraphMatches(totalCompanyCount = 4)
       UploadReviewQualifiedPage.assertDeclarationParagraphMatches(
-        qualifiedCompanyCount = 0,
+        qualifiedCompanyCount = 4,
         expectedSao = TestData.firstPersonName
       )
 
@@ -874,7 +862,7 @@ class CertificateSpec extends BaseSpec {
       assertOnPage(UploadSubmissionTemplatePage)
 
       When("the 'Continue' button is clicked after re-selecting the original upload file")
-      UploadSubmissionTemplatePage.uploadAndSubmit(FourCompaniesFile)
+      UploadSubmissionTemplatePage.uploadAndSubmit(QualifiedFourCompaniesFile)
 
       Then("the user lands on the 'Review the companies with a qualified certificate' page")
       assertOnPage(UploadReviewQualifiedPage)
@@ -882,15 +870,15 @@ class CertificateSpec extends BaseSpec {
       And("The paragraph content has not changed")
       UploadReviewQualifiedPage.assertFirstParagraphMatches(totalCompanyCount = 4)
       UploadReviewQualifiedPage.assertDeclarationParagraphMatches(
-        qualifiedCompanyCount = 0,
+        qualifiedCompanyCount = 4,
         expectedSao = TestData.firstPersonName
       )
 
       When("the 'Continue' button is clicked")
       UploadReviewQualifiedPage.clickSubmissionButton()
 
-      Then("the user lands on 'Review the companies with an unqualified certificate' page")
-      assertOnPage(UploadReviewUnqualifiedPage)
+      Then("the user lands on 'Certificate Task list' page")
+      assertOnPage(CertificateTaskListPage)
     }
 
     Scenario(
@@ -1440,7 +1428,7 @@ class CertificateSpec extends BaseSpec {
   private def completeUploadSubmissionTemplateTask(): Unit = {
     CertificateTaskListPage.clickTaskListSectionLink(UploadSubmissionTemplate)
     assertOnPage(UploadSubmissionTemplatePage)
-    UploadSubmissionTemplatePage.uploadAndSubmit(FourCompaniesFile)
+    UploadSubmissionTemplatePage.uploadAndSubmit(ValidNotificationAndCertificateDataFile)
     assertOnPage(UploadReviewQualifiedPage)
     UploadReviewQualifiedPage.clickSubmissionButton()
     assertOnPage(UploadReviewUnqualifiedPage)

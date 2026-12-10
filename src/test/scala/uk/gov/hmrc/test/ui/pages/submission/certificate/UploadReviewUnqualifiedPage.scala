@@ -35,6 +35,7 @@ object UploadReviewUnqualifiedPage extends CommonPage with SubmissionButtonSuppo
   val pageContentElement: By        = By.className("govuk-grid-column-two-thirds")
   val paragraph: By                 = By.className("govuk-body")
   val uploadUpdatedTemplateLink: By = By.cssSelector(".govuk-body a")
+  val pageHeadingText: String       = "Review the companies with an unqualified certificate"
 
   override def clickSubmissionButton(): Unit = {
     clickElement(submissionButtonLocator)

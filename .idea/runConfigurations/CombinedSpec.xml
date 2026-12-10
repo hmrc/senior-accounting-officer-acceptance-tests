@@ -1,0 +1,16 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="CombinedSpec" type="SbtRunConfiguration" factoryName="sbt Task" folderName="Specs" show_console_on_std_err="false" show_console_on_std_out="false">
+    <option name="allowRunningInParallel" value="false" />
+    <option name="commands" value="testOnly uk.gov.hmrc.test.ui.specs.CombinedSpec" />
+    <option name="projectPathOnTarget" />
+    <option name="selectedOptions">
+      <list />
+    </option>
+    <option name="tasks" value="&quot;testOnly uk.gov.hmrc.test.ui.specs.CombinedSpec&quot;" />
+    <option name="useSbtShell" value="false" />
+    <option name="vmparams" value="-Dbrowser=&quot;chrome&quot; -Denvironment=&quot;local&quot; -Dbrowser.usePreviousVersion=true" />
+    <option name="workingDir" value="$PROJECT_DIR$" />
+    <option name="envFilePaths" />
+    <method v="2" />
+  </configuration>
+</component>
