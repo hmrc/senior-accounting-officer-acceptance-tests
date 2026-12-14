@@ -32,7 +32,7 @@ object CertificateWhoIsSubmittingPage
     s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/notification-certificate/officer-submit-certificate?mode=NormalMode"
 
   override val pageTitle: String =
-    "Certificate submission and authorisation - Submit a certificate - Senior Accounting Officer notification and certificate - GOV.UK"
+    "Certificate submission and authorisation - Submit a notification and certificate - Senior Accounting Officer notification and certificate - GOV.UK"
 
   val transactionCertificateWhoIsSubmittingPageUrl: String =
     s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/notification-certificate/officer-submit-certificate?mode=TransactionMode"

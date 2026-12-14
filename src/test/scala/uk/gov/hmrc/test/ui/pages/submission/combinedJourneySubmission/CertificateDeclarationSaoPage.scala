@@ -32,7 +32,7 @@ object CertificateDeclarationSaoPage
     s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/notification-certificate/declaration/confirm-certificate?mode=NormalMode"
 
   override val pageTitle: String =
-    "Declaration - Submit a certificate - Senior Accounting Officer notification and certificate - GOV.UK"
+    "Declaration - Submit a notification and certificate - Senior Accounting Officer notification and certificate - GOV.UK"
 
   val transactionDeclarationSaoPageUrl: String =
     s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/notification-certificate/declaration/confirm-certificate?mode=TransactionMode"
