@@ -40,7 +40,7 @@ object ConfirmationPage extends CommonPage with SubmissionButtonSupport {
     By.cssSelector("""#print-page-link[href="#"]""")
 
   def downloadPdfUrl(reference: String): String =
-    s"$host/notification/download?notificationReference=$reference"
+    s"$host/notification/download?notificationReference=$reference&isWelsh=false"
 
   def notificationReference: String = {
     val notificationReference: By = testId("notification-reference-number")
