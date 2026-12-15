@@ -25,4 +25,5 @@ package object tags {
   object RegistrationUITests extends Tag("RegistrationUITests")
   object CertificateUITests  extends Tag("CertificateUITests")
   object NotificationUITests extends Tag("NotificationUITests")
+  object CombinedUITests     extends Tag("CombinedUITests")
 }

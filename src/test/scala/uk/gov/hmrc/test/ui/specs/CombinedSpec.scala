@@ -20,7 +20,7 @@ import org.scalatest.*
 import uk.gov.hmrc.test.ui.adt.AffinityGroup.Organisation
 import uk.gov.hmrc.test.ui.adt.CombinedJourneyTaskListSection.*
 import uk.gov.hmrc.test.ui.adt.PageSectionStatus.{CannotStartYet, Completed, NotStarted}
-import uk.gov.hmrc.test.ui.adt.UploadFile.ValidNotificationAndCertificateDataFile
+import uk.gov.hmrc.test.ui.adt.UploadFile.*
 import uk.gov.hmrc.test.ui.pages.submission.*
 import uk.gov.hmrc.test.ui.pages.submission.SubmissionFeatureTogglePage.{combinedJourneyCheckbox, setToggle}
 import uk.gov.hmrc.test.ui.pages.submission.combinedJourneySubmission.*
@@ -50,6 +50,7 @@ class CombinedSpec extends BaseSpec {
     Scenario(
       "A notification and certificate task list shows the correct initial state",
       SubmissionUITests,
+      CombinedUITests,
       ZapTests
     ) {
       Given("an authenticated user lands on the combined journey start page at the start of a new submission")
@@ -83,8 +84,8 @@ class CombinedSpec extends BaseSpec {
 
     Scenario(
       "Complete a notification and certificate providing details for a single SAO in the financial year",
-      NotificationUITests,
       SubmissionUITests,
+      CombinedUITests,
       ZapTests
     ) {
       Given("an authenticated user lands on the 'More than one SAO' page")
@@ -353,8 +354,8 @@ class CombinedSpec extends BaseSpec {
 
     Scenario(
       "Complete multi-SAO notification and certification with authorised submitter details",
-      NotificationUITests,
       SubmissionUITests,
+      CombinedUITests,
       ZapTests
     ) {
       Given("an authenticated user lands on the 'More than one SAO' page")
@@ -529,6 +530,170 @@ class CombinedSpec extends BaseSpec {
       Then("the user lands on 'Submit a notification and certificate' list page")
       assertUrl(CombinedTaskListPage.taskListCompletedPageUrl)
     }
+
+    Scenario(
+      "Display Qualified page when the uploaded certificate file contains qualified records",
+      SubmissionUITests,
+      CombinedUITests,
+      ZapTests
+    ) {
+      Given("an authenticated user lands on the 'More than one SAO' page")
+      goToMoreThanOneSaoPageFromHomePage()
+      goToSingleSaoJourney()
+
+      When("the 'Continue' button is clicked after an SAO name is entered")
+      SingleSaoNamePage.addName("Jane Doe")
+      SingleSaoNamePage.clickSubmissionButton()
+
+      And("the 'Upload the submission template' link is clicked")
+      CombinedTaskListPage.clickTaskListSectionLink(UploadSubmissionTemplate)
+
+      And("the 'Continue' button is clicked after choosing a Qualified file for upload")
+      UploadSubmissionTemplatePage.upload(QualifiedFourCompaniesFile)
+
+      And("the user clicks the continue button on the review companies page")
+      ReviewCompaniesPage.clickSubmissionButton()
+
+      And("the user completes the 'submit the notification' journey from the task list with default selections")
+      completeSubmitANotificationFromTaskListWithDefaultSelections()
+
+      Then("the user is on the loading spinner page")
+      NotificationSpinnerPage.assertOnPage()
+
+      When("the user clicks the continue button on the confirmation page")
+      NotificationConfirmationPage.clickSubmissionButton()
+
+      And("the 'Submit the certificate' link is clicked")
+      CombinedTaskListPage.clickTaskListSectionLink(SubmitCertificate)
+
+      And("the user clicks 'Continue' button after adding a valid SAO name")
+      CertificateSaoFullNamePage.addName(TestData.firstPersonName)
+      CertificateSaoFullNamePage.clickSubmissionButton()
+
+      And("the user clicks 'Continue' button after adding the SAO’s email")
+      CertificateSaoEmailPage.addEmail(TestData.firstPersonEmail)
+      CertificateSaoEmailPage.clickSubmissionButton()
+
+      Then("the user lands on the 'Review the companies with an qualified certificate' page")
+      assertOnPage(UploadReviewQualifiedPage)
+
+      When("the user clicks the continue button")
+      UploadReviewQualifiedPage.clickSubmissionButton()
+
+      And("the user clicks 'Continue' button after adding the additional information")
+      CertificateAdditionalInformationPage.addInformation("additional information for this certificate")
+      CertificateAdditionalInformationPage.clickSubmissionButton()
+
+      And("the user selects 'A person authorised to submit on behalf of the SAO' radio option")
+      CertificateWhoIsSubmittingPage.clickStandInSubmitterRadioButton()
+
+      And("the user clicks the continue button")
+      CertificateWhoIsSubmittingPage.clickSubmissionButton()
+
+      And("the user enters a SAO name and stand-in submitter name")
+      CertificateDeclarationStandInPage.addSaoName(TestData.firstPersonName)
+      CertificateDeclarationStandInPage.addStandInSubmitterName(TestData.secondPersonName)
+
+      And("the 'Confirm' button is clicked")
+      CertificateDeclarationStandInPage.clickSubmissionButton()
+
+      And("the user clicks the Check Your Answers page 'continue' button")
+      CertificateCheckYourAnswersPage.clickSubmissionButton()
+
+      Then("the user is on the loading spinner page")
+      CertificateSpinnerPage.assertOnPage()
+
+      And("the user is on the 'Certificate confirmation' page")
+      CertificateConfirmationPage.assertUrl()
+
+      When("the user clicks the continue button")
+      CertificateConfirmationPage.clickSubmissionButton()
+
+      Then("the user lands on 'Submit a notification and certificate' list page")
+      assertUrl(CombinedTaskListPage.taskListCompletedPageUrl)
+    }
+
+    Scenario(
+      "Display Unqualified page when the uploaded certificate file contains unqualified records",
+      SubmissionUITests,
+      CombinedUITests,
+      ZapTests
+    ) {
+      Given("an authenticated user lands on the 'More than one SAO' page")
+      goToMoreThanOneSaoPageFromHomePage()
+      goToSingleSaoJourney()
+
+      When("the 'Continue' button is clicked after an SAO name is entered")
+      SingleSaoNamePage.addName("Jane Doe")
+      SingleSaoNamePage.clickSubmissionButton()
+
+      And("the 'Upload the submission template' link is clicked")
+      CombinedTaskListPage.clickTaskListSectionLink(UploadSubmissionTemplate)
+
+      And("the 'Continue' button is clicked after choosing a Unqualified file for upload")
+      UploadSubmissionTemplatePage.upload(UnqualifiedFourCompaniesFile)
+
+      And("the user clicks the continue button on the review companies page")
+      ReviewCompaniesPage.clickSubmissionButton()
+
+      And("the user completes the 'submit the notification' journey from the task list with default selections")
+      completeSubmitANotificationFromTaskListWithDefaultSelections()
+
+      Then("the user is on the loading spinner page")
+      NotificationSpinnerPage.assertOnPage()
+
+      When("the user clicks the continue button on the confirmation page")
+      NotificationConfirmationPage.clickSubmissionButton()
+
+      And("the 'Submit the certificate' link is clicked")
+      CombinedTaskListPage.clickTaskListSectionLink(SubmitCertificate)
+
+      And("the user clicks 'Continue' button after adding a valid SAO name")
+      CertificateSaoFullNamePage.addName(TestData.firstPersonName)
+      CertificateSaoFullNamePage.clickSubmissionButton()
+
+      And("the user clicks 'Continue' button after adding the SAO’s email")
+      CertificateSaoEmailPage.addEmail(TestData.firstPersonEmail)
+      CertificateSaoEmailPage.clickSubmissionButton()
+
+      Then("the user lands on the 'Review the companies with an unqualified certificate' page")
+      assertOnPage(UploadReviewUnqualifiedPage)
+
+      When("the user clicks the continue button")
+      UploadReviewUnqualifiedPage.clickSubmissionButton()
+
+      And("the user clicks 'Continue' button after adding the additional information")
+      CertificateAdditionalInformationPage.addInformation("additional information for this certificate")
+      CertificateAdditionalInformationPage.clickSubmissionButton()
+
+      And("the user selects 'A person authorised to submit on behalf of the SAO' radio option")
+      CertificateWhoIsSubmittingPage.clickStandInSubmitterRadioButton()
+
+      And("the user clicks the continue button")
+      CertificateWhoIsSubmittingPage.clickSubmissionButton()
+
+      And("the user enters a SAO name and stand-in submitter name")
+      CertificateDeclarationStandInPage.addSaoName(TestData.firstPersonName)
+      CertificateDeclarationStandInPage.addStandInSubmitterName(TestData.secondPersonName)
+
+      And("the 'Confirm' button is clicked")
+      CertificateDeclarationStandInPage.clickSubmissionButton()
+
+      And("the user clicks the Check Your Answers page 'continue' button")
+      CertificateCheckYourAnswersPage.clickSubmissionButton()
+
+      Then("the user is on the loading spinner page")
+      CertificateSpinnerPage.assertOnPage()
+
+      And("the user is on the 'Certificate confirmation' page")
+      CertificateConfirmationPage.assertUrl()
+
+      When("the user clicks the continue button")
+      CertificateConfirmationPage.clickSubmissionButton()
+
+      Then("the user lands on 'Submit a notification and certificate' list page")
+      assertUrl(CombinedTaskListPage.taskListCompletedPageUrl)
+    }
   }
 
   private def goToMultiSaoJourney(): Unit = {
@@ -561,7 +726,6 @@ class CombinedSpec extends BaseSpec {
   private def goToMoreThanOneSaoPageFromHomePage(): Unit = {
     assertOnPage(AccountHomePage)
     navigateToCombinedJourneyStartPage()
-    assertOnPage(CombinedTaskListPage)
     CombinedTaskListPage.clickTaskListSectionLink(ProvideSaoDetails)
     assertOnPage(MoreThanOneSaoPage)
   }
