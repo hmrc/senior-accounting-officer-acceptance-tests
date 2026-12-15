@@ -29,7 +29,7 @@ object UploadReviewUnqualifiedPage extends CommonPage with SubmissionButtonSuppo
   }
 
   override val pageTitle: String = {
-    "Review the companies with an unqualified certificate - Submit a certificate - Senior Accounting Officer notification and certificate - GOV.UK"
+    "Review the companies with an unqualified certificate - Submit a notification and certificate - Senior Accounting Officer notification and certificate - GOV.UK"
   }
 
   val pageContentElement: By        = By.className("govuk-grid-column-two-thirds")

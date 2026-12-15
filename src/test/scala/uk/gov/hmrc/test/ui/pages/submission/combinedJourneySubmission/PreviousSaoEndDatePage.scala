@@ -33,7 +33,7 @@ object PreviousSaoEndDatePage
     s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/notification-certificate/previous/officer-end-date?mode=NormalMode"
 
   override val pageTitle: String =
-    "What date did the previous SAO responsibility stop? - Submit a notification and certificate - Senior Accounting Officer notification and certificate - GOV.UK"
+    "When did the previous SAO stop being the SAO? - Submit a notification and certificate - Senior Accounting Officer notification and certificate - GOV.UK"
 
   val pageUrlWithSaoIndexOne: String =
     s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/notification-certificate/previous/officer-end-date?mode=NormalMode&sao=1"

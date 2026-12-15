@@ -29,7 +29,7 @@ object UploadReviewQualifiedPage extends CommonPage with SubmissionButtonSupport
     s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/notification-certificate/review-qualified-certificate?page=0"
 
   override val pageTitle: String = {
-    "Review the companies with a qualified certificate - Submit a certificate - Senior Accounting Officer notification and certificate - GOV.UK"
+    "Review the companies with a qualified certificate - Submit a notification and certificate - Senior Accounting Officer notification and certificate - GOV.UK"
   }
 
   val pageContentElement: By        = By.className("govuk-grid-column-two-thirds")

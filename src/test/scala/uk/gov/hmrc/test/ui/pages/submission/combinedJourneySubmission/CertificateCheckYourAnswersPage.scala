@@ -27,7 +27,7 @@ object CertificateCheckYourAnswersPage extends CommonPage with SubmissionButtonS
     s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/notification-certificate/certificate-check-answers"
 
   override val pageTitle: String =
-    "Check your answers – Submit a certificate - Senior Accounting Officer notification and certificate - GOV.UK"
+    "Check your answers - Submit a notification and certificate - Senior Accounting Officer notification and certificate - GOV.UK"
 
   val certificateSaoFullNameValue: By           = testId("sao-full-name-value")
   val certificateSaoEmailValue: By              = testId("sao-email-value")

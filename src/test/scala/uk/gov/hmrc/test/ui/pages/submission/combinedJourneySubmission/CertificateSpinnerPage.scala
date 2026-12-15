@@ -38,7 +38,7 @@ object CertificateSpinnerPage
     s"$baseUrl/notification-certificate/certificate-submitting?idempotencyKey=$param"
 
   override def pageTitle: String =
-    "Submitting your certificate - Senior Accounting Officer notification and certificate - GOV.UK"
+    "Submitting your certificate - Submit a notification and certificate - Senior Accounting Officer notification and certificate - GOV.UK"
 
   val pageHeadingElement: By = By.tagName("h1")
 

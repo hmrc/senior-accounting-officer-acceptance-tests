@@ -33,7 +33,7 @@ object PreviousSaoStartDatePage
     s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/notification-certificate/previous/officer-start-date?mode=NormalMode"
 
   override val pageTitle: String =
-    "What date did the previous SAO responsibility start? - Submit a notification and certificate - Senior Accounting Officer notification and certificate - GOV.UK"
+    "When did the previous SAO become the SAO? - Submit a notification and certificate - Senior Accounting Officer notification and certificate - GOV.UK"
 
   val pageHeadingElement: By = By.className("govuk-fieldset__heading")
 

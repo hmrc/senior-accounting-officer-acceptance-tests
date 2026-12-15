@@ -28,7 +28,7 @@ object CertificateAdditionalInformationPage extends CommonPage with SubmissionBu
     s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/notification-certificate/additional-information-explanation?mode=NormalMode"
 
   override val pageTitle: String =
-    "Additional information about your certificate - Submit a certificate - Senior Accounting Officer notification and certificate - GOV.UK"
+    "Additional information about your certificate - Submit a notification and certificate - Senior Accounting Officer notification and certificate - GOV.UK"
 
   val changeCertificateAdditionalInformationPageUrl: String =
     s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/notification-certificate/additional-information?mode=CheckMode"

@@ -27,7 +27,7 @@ object CertificateDeclarationStandInPage extends CommonPage with SubmissionButto
     s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/notification-certificate/declaration/confirm-authorised-submission?mode=NormalMode"
 
   override val pageTitle: String =
-    "Declaration – Submit a certificate - Senior Accounting Officer notification and certificate - GOV.UK"
+    "Declaration - Submit a notification and certificate - Senior Accounting Officer notification and certificate - GOV.UK"
 
   val transactionDeclarationStandInPageUrl: String =
     s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/certificate/declaration/confirm-authorised-submission?mode=TransactionMode"

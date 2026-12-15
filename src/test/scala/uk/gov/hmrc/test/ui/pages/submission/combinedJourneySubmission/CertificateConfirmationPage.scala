@@ -34,7 +34,7 @@ object CertificateConfirmationPage
   private val host: String = TestConfiguration.url("senior-accounting-officer-submission-frontend")
 
   override val pageTitle: String =
-    "Certificate submitted - Senior Accounting Officer notification and certificate - GOV.UK"
+    "Certificate submitted - Submit a notification and certificate - Senior Accounting Officer notification and certificate - GOV.UK"
 
   val downloadPdfLink: By =
     By.id("download-pdf-link")

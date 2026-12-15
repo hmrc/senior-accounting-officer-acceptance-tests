@@ -29,7 +29,7 @@ object CertificateSaoFullNamePage
     s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/notification-certificate/sao-name?mode=NormalMode"
 
   override val pageTitle: String =
-    "What is the name of the SAO responsible for the certificate? - Submit a certificate - Senior Accounting Officer notification and certificate - GOV.UK"
+    "What is the name of the SAO responsible for the certificate? - Submit a notification and certificate - Senior Accounting Officer notification and certificate - GOV.UK"
 
   val changeSaoFullNamePageUrl: String =
     s"${TestConfiguration.url("senior-accounting-officer-submission-frontend")}/notification-certificate/officer-name?mode=CheckMode"
