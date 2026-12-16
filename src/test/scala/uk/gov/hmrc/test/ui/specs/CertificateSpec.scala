@@ -199,6 +199,9 @@ class CertificateSpec extends BaseSpec {
       Then("the user is on the loading spinner page")
       CertificateSpinnerPage.assertOnPage()
 
+      Then("the user lands on the task list page")
+      CertificateTaskListPage.clickSubmissionButton()
+
       And("the user is on the 'Certificate confirmation' page")
       ConfirmationPage.assertUrl()
 
@@ -314,6 +317,9 @@ class CertificateSpec extends BaseSpec {
 
       Then("the user is on the loading spinner page")
       CertificateSpinnerPage.assertOnPage()
+
+      Then("the user lands on the task list page")
+      CertificateTaskListPage.clickSubmissionButton()
 
       And("the user is on the 'Certificate confirmation' page")
       ConfirmationPage.assertUrl()
