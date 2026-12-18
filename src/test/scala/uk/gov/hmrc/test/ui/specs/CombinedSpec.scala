@@ -312,7 +312,10 @@ class CombinedSpec extends BaseSpec {
       CertificateConfirmationPage.assertReferenceNumberMatchesUrl()
 
       And("the expected 'download a pdf' link is present")
-      CertificateConfirmationPage.assertLinkHasTextOnPage(CertificateConfirmationPage.downloadPdfLink, "download a PDF")
+      CertificateConfirmationPage.assertLinkHasTextOnPage(
+        CertificateConfirmationPage.downloadPdfLink,
+        "download a PDF (English)"
+      )
 
       And("the expected 'print this page' link is present")
       CertificateConfirmationPage.assertLinkHasTextOnPage(CertificateConfirmationPage.printPageLink, "print this page")

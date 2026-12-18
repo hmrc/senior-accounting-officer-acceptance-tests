@@ -63,7 +63,7 @@ object CertificateConfirmationPage
   }
 
   def downloadPdfUrl(reference: String): String =
-    s"$host/certificate/download?certificateReference=$reference"
+    s"$host/certificate/download?certificateReference=$reference&isWelsh=false"
 
   def assertDownloadPdfLinkTargetsPdf(): Unit = {
     assertAttributeMatches(downloadPdfLink, "href", downloadPdfUrl(certificateReference))
