@@ -86,7 +86,6 @@ object UploadSubmissionTemplatePage extends CommonPage with SubmissionButtonSupp
     case InvalidNotificationDataFile                         => UploadTemplateErrorPage.pageHeadingText
     case ValidNotificationDataWithInvalidCertificateDataFile => UploadTemplateErrorPage.pageHeadingText
     case ValidNotificationAndCertificateDataFile             => UploadReviewQualifiedPage.pageHeadingText
-    case _                                                   => UploadReviewQualifiedPage.pageHeadingText
   }
 
   private def waitForTextInHeading(text: String): Unit = {

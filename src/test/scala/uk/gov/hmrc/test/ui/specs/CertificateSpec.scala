@@ -212,7 +212,7 @@ class CertificateSpec extends BaseSpec {
       ConfirmationPage.assertReferenceNumberMatchesUrl()
 
       And("the expected 'download a pdf' link is present")
-      ConfirmationPage.assertLinkHasTextOnPage(ConfirmationPage.downloadPdfLink, "download a PDF")
+      ConfirmationPage.assertLinkHasTextOnPage(ConfirmationPage.downloadPdfLink, "download a PDF (English)")
 
       And("the expected 'print this page; link is present")
       ConfirmationPage.assertLinkHasTextOnPage(ConfirmationPage.printPageLink, "print this page")
@@ -331,7 +331,7 @@ class CertificateSpec extends BaseSpec {
       ConfirmationPage.assertReferenceNumberMatchesUrl()
 
       And("the expected 'download a pdf' link is present")
-      ConfirmationPage.assertLinkHasTextOnPage(ConfirmationPage.downloadPdfLink, "download a PDF")
+      ConfirmationPage.assertLinkHasTextOnPage(ConfirmationPage.downloadPdfLink, "download a PDF (English)")
 
       And("the expected 'print this page; link is present")
       ConfirmationPage.assertLinkHasTextOnPage(ConfirmationPage.printPageLink, "print this page")
